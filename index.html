@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gosan Poke &amp; Roll · Poke, sushi and sashimi in Chandler, AZ</title>
+<meta name="description" content="Family-owned poke and sushi on W Ray Rd in Chandler. Open every day, 10am to 9pm. Order ahead for pickup or delivery.">
+<!-- DRAFT: keeps the preview out of Google while the family reviews it. Remove at launch (see CLAUDE.md). -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FBF2E7">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gosan Poke &amp; Roll">
+<meta property="og:title" content="Gosan Poke &amp; Roll">
+<meta property="og:description" content="Poke, sushi and sashimi in Chandler. Open every day, 10am to 9pm.">
+<meta property="og:image" content="https://gosan-poke-roll.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Gosan Poke & Roll",
+  "image": "https://gosan-poke-roll.vercel.app/og.jpg",
+  "servesCuisine": ["Poke", "Sushi"],
+  "telephone": "+1-480-207-7088",
+  "email": "gosanchandler@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "2875 W Ray Rd #3",
+    "addressLocality": "Chandler",
+    "addressRegion": "AZ",
+    "postalCode": "85224",
+    "addressCountry": "US"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "10:00",
+    "closes": "21:00"
+  }],
+  "sameAs": [
+    "https://www.instagram.com/gosan_poke_and_roll",
+    "https://www.facebook.com/gosanAZ",
+    "https://www.yelp.com/biz/gosan-poke-and-roll-chandler-5"
+  ]
+}
+</script>
+
+<style>
+  :root {
+    /* One hue family: the logo's orange, a cream tinted toward it, and warm near-blacks. */
+    --orange: #F47844;      /* logo orange: logo, accents on black. Too light for text on cream. */
+    --orange-ink: #C24419;  /* buttons (white text 5.1:1), links and prices on cream (4.6:1) */
+    --orange-dark: #A9380F; /* button hover */
+    --cream: #FBF2E7;
+    --white: #FFFFFF;
+    --ink: #241A14;
+    --muted: #6B5A4E;
+    --line: #E8D9C8;
+    --black: #18120E;
+    --on-black: #FBF2E7;
+    --on-black-muted: #CDBBA9;
+    --shadow: 0 22px 40px -26px rgba(110, 50, 20, 0.55), 0 2px 6px -2px rgba(110, 50, 20, 0.18);
+    --wrap: 1160px;
+    --pad: clamp(20px, 5vw, 48px);
+    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 17px;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  h1, h2, h3, h4, p, ul, figure { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  :focus-visible { outline: 3px solid var(--orange-ink); outline-offset: 3px; border-radius: 4px; }
+  [id] { scroll-margin-top: 16px; }
+
+  .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--pad); }
+  .skip { position: absolute; left: 12px; top: -60px; background: var(--ink); color: var(--white); padding: 10px 14px; border-radius: 8px; z-index: 10; }
+  .skip:focus { top: 12px; }
+
+  /* Buttons and text links */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 54px; padding: 0 26px;
+    background: var(--orange-ink); color: var(--white);
+    font-weight: 700; font-size: 18px; text-decoration: none; white-space: nowrap;
+    border-radius: 12px;
+    box-shadow: 0 10px 22px -14px rgba(150, 50, 10, 0.8);
+  }
+  .btn:hover { background: var(--orange-dark); }
+  .tlink { color: var(--orange-ink); font-weight: 650; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; white-space: nowrap; }
+  .tlink:hover { color: var(--orange-dark); }
+
+  /* Header */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+  .brand img { width: clamp(116px, 30vw, 168px); }
+  .top nav { display: flex; gap: clamp(16px, 4vw, 36px); }
+  .top nav a { font-weight: 650; font-size: 17px; text-decoration: none; white-space: nowrap; padding: 6px 0; }
+  .top nav a:hover { color: var(--orange-ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+  /* Hero: photo first on phones, text left of the photo on desktop */
+  .hero { display: grid; gap: 28px; padding-bottom: clamp(56px, 9vw, 104px); }
+  .hero-photo { order: -1; }
+  .hero-photo img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow); }
+  h1 {
+    font-size: clamp(44px, 11vw, 96px); line-height: 0.95; font-weight: 800;
+    font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .lede { margin-top: 18px; font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 30ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+  .hours { margin-top: 22px; font-weight: 600; }
+  .now { color: var(--orange-ink); }
+  .deliver { margin-top: 6px; color: var(--muted); }
+  .deliver a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 5fr 6fr; align-items: center; gap: 56px; padding-top: 24px; }
+    .hero-photo { order: 0; }
+    .hero-photo img { aspect-ratio: auto; height: min(74svh, 640px); }
+  }
+
+  /* Menu */
+  .menu { background: var(--white); padding: clamp(56px, 9vw, 104px) 0; }
+  h2 { font-size: clamp(48px, 10vw, 88px); line-height: 0.95; font-weight: 800; font-stretch: 78%; letter-spacing: -0.01em; }
+  .intro { margin-top: 14px; color: var(--muted); max-width: 52ch; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; padding-bottom: 22px; border-bottom: 2px solid var(--line); }
+  .jump a { font-weight: 650; text-decoration: none; color: var(--orange-ink); white-space: nowrap; }
+  .jump a:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+  .cat { display: grid; gap: 24px; padding-top: clamp(40px, 6vw, 64px); }
+  .cat figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow); }
+  h3 { font-size: clamp(30px, 5vw, 44px); line-height: 1; font-weight: 800; font-stretch: 82%; }
+  h3 .price { color: var(--orange-ink); font-variant-numeric: tabular-nums; margin-left: 10px; }
+  h4 { font-size: 21px; font-weight: 750; margin-top: 22px; }
+  .note { color: var(--muted); margin-top: 2px; }
+  .cols { display: grid; gap: 4px 32px; }
+  /* Side by side only when each column has room for a full item line */
+  @media (min-width: 700px) and (max-width: 899px), (min-width: 1200px) { .cols { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) {
+    .cat { grid-template-columns: 4fr 8fr; gap: 56px; align-items: start; }
+    .cat figure { position: sticky; top: 24px; }
+  }
+
+  /* A menu line: name, dotted leader, price; description underneath */
+  .items { margin-top: 12px; }
+  .items li { display: grid; grid-template-columns: minmax(0, max-content) minmax(18px, 1fr) auto auto; align-items: end; column-gap: 8px; padding: 9px 0; }
+  .items .n { font-weight: 650; font-size: 18px; line-height: 1.3; }
+  .items .dots { border-bottom: 2px dotted #CDB8A3; margin-bottom: 7px; }
+  .items .pcs { grid-column: 3; color: var(--muted); font-size: 15px; white-space: nowrap; }
+  .items .p { grid-column: 4; font-weight: 700; color: var(--orange-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .items .d { grid-column: 1 / -1; color: var(--muted); font-size: 15px; line-height: 1.4; margin-top: 2px; }
+
+  /* Build your own: seven steps in a grid */
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 24px; margin-top: 20px; }
+  @media (min-width: 560px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .steps h4 { margin-top: 0; font-size: 18px; }
+  .steps li { padding: 2px 0; }
+  .steps .extra { color: var(--orange-ink); font-weight: 650; font-size: 15px; margin-top: 6px; }
+  .steps .wide { grid-column: 1 / -1; }
+
+  .fine { margin-top: clamp(40px, 6vw, 64px); padding-top: 20px; border-top: 2px solid var(--line); color: var(--muted); font-size: 15px; }
+  .fine > p { max-width: 70ch; }
+  .fine .deliver { margin-top: 12px; font-size: 17px; }
+  .fine p + p { margin-top: 6px; }
+  .menu-order { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+
+  /* Catering */
+  .catering { padding: clamp(56px, 9vw, 104px) 0; }
+  .catering .cat { padding-top: 0; }
+  .catering .contact { margin-top: 20px; }
+  .catering .contact a { color: var(--orange-ink); font-weight: 650; overflow-wrap: anywhere; }
+
+  /* Visit: the one black band */
+  .visit { background: var(--black); color: var(--on-black); padding: clamp(56px, 9vw, 104px) 0; }
+  .visit h2 { color: var(--orange); }
+  .visit :focus-visible { outline-color: var(--orange); }
+  .visit-grid { display: grid; gap: 28px; margin-top: 32px; }
+  @media (min-width: 700px) { .visit-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1000px) { .visit-grid { grid-template-columns: repeat(4, 1fr); } }
+  .visit h3 { font-size: 22px; font-stretch: 90%; color: var(--orange); }
+  .visit p { margin-top: 8px; color: var(--on-black-muted); }
+  .visit p strong { color: var(--on-black); font-weight: 650; }
+  .visit a { color: var(--on-black); font-weight: 650; text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .visit a:hover { color: var(--orange); }
+  .social { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid #3A2E25; }
+
+  /* Footer */
+  .foot { padding: 40px 0 48px; }
+  .foot .wrap { display: grid; gap: 18px; }
+  .foot img { width: 120px; }
+  .foot p { color: var(--muted); font-size: 15px; max-width: 60ch; }
+  .foot a { color: var(--orange-ink); font-weight: 650; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">Skip to the menu</a>
+
+<header class="top wrap">
+  <a class="brand" href="/"><img src="/img/logo.png" alt="Gosan Poke &amp; Roll" width="640" height="220"></a>
+  <nav aria-label="Sections">
+    <a href="#menu">Menu</a>
+    <a href="#catering">Catering</a>
+    <a href="#visit">Visit</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <div class="hero-text">
+      <h1>Poke, sushi and sashimi in Chandler.</h1>
+      <p class="lede">Family-owned on W Ray Rd. Eat in, take it to go, or order ahead.</p>
+      <div class="actions">
+        <a class="btn" href="https://www.clover.com/online-ordering/gosan-poke-roll-chandler-2">Order pickup</a>
+        <a class="tlink" href="https://maps.google.com/?cid=5474686501578205390">Get directions</a>
+      </div>
+      <p class="hours">Open every day, 10am to 9pm<span class="now" data-now></span></p>
+      <p class="deliver">Delivery:
+        <a href="https://order.online/business/gosan-pokeroll-402968">DoorDash</a>,
+        <a href="https://www.order.store/store/gosan-poke-%26-roll/Z_vSIsw-R_afyu8oOaw26g">Uber Eats</a>,
+        <a href="https://grubhub.com/restaurant/gosan-pokeroll-2875-w-ray-rd-3-chandler/1533394?classicAffiliateId=%2Fr%2Fw%2F1533394%2F&amp;utm_source=restaurant.grubhub.com&amp;utm_medium=OOL&amp;utm_campaign=order%20online&amp;utm_content=1533394">Grubhub</a>,
+        <a href="https://postmates.com/merchant/gosan-poke-roll-chandler">Postmates</a>
+      </p>
+    </div>
+    <figure class="hero-photo">
+      <img src="/img/hero-1000.webp" srcset="/img/hero-1000.webp 1000w, /img/hero-1800.webp 1800w" sizes="(min-width: 900px) 55vw, 100vw"
+        width="1800" height="1440" fetchpriority="high"
+        alt="Poke bowls, sushi rolls, sashimi and drinks spread across a wooden table">
+    </figure>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="menu-h">
+    <div class="wrap">
+      <h2 id="menu-h">Menu</h2>
+      <p class="intro">Every bowl comes with 2 proteins. Items marked * are raw or undercooked.</p>
+      <nav class="jump" aria-label="Menu sections">
+        <a href="#bowls">Signature bowls</a>
+        <a href="#build">Build your own</a>
+        <a href="#sushi">Sushi &amp; sashimi</a>
+        <a href="#family">Family sets</a>
+        <a href="#sweets">Sweets</a>
+      </nav>
+
+      <section class="cat" id="bowls" aria-labelledby="bowls-h">
+        <figure><img src="/img/bowls-700.webp" srcset="/img/bowls-700.webp 700w, /img/bowls-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 100vw" width="1400" height="1051" loading="lazy" alt="A poke bowl with tuna, crab salad, edamame and seaweed salad over rice"></figure>
+        <div>
+          <h3 id="bowls-h">Signature poke bowls</h3>
+          <div class="cols">
+            <div>
+              <h4>Deluxe</h4>
+              <p class="note">Fully loaded with all the toppings you love.</p>
+              <ul class="items">
+                <li><span class="n">Aloha Breeze Bowl*</span><span class="dots"></span><span class="p">14.99</span></li>
+                <li><span class="n">Salmon Bowl*</span><span class="dots"></span><span class="p">14.99</span><span class="d">Two scoops of salmon</span></li>
+                <li><span class="n">Tuna Bowl*</span><span class="dots"></span><span class="p">14.99</span><span class="d">Hawaiian tuna and ahi tuna</span></li>
+                <li><span class="n">Fire Tuna Bowl*</span><span class="dots"></span><span class="p">14.99</span><span class="d">Spicy tuna and spicy albacore</span></li>
+                <li><span class="n">Wasabi Tuna Scallop Bowl*</span><span class="dots"></span><span class="p">14.99</span></li>
+                <li><span class="n">Cali Bowl</span><span class="dots"></span><span class="p">14.49</span></li>
+                <li><span class="n">Spicy Cali Bowl</span><span class="dots"></span><span class="p">14.49</span></li>
+                <li><span class="n">Shrimp Octopus Bowl</span><span class="dots"></span><span class="p">14.99</span></li>
+              </ul>
+            </div>
+            <div>
+              <h4>Classic</h4>
+              <p class="note">Same protein, light toppings, full flavor.</p>
+              <ul class="items">
+                <li><span class="n">Aloha Duo Bowl*</span><span class="dots"></span><span class="p">13.99</span></li>
+                <li><span class="n">Breeze Salmon Bowl*</span><span class="dots"></span><span class="p">13.99</span></li>
+                <li><span class="n">Aloha Tuna Bowl*</span><span class="dots"></span><span class="p">13.99</span></li>
+                <li><span class="n">Spicy Tuna Bowl*</span><span class="dots"></span><span class="p">13.99</span></li>
+                <li><span class="n">Krab Bowl</span><span class="dots"></span><span class="p">13.49</span></li>
+                <li><span class="n">Spicy Krab Bowl</span><span class="dots"></span><span class="p">13.49</span></li>
+                <li><span class="n">Ocean Duo Bowl</span><span class="dots"></span><span class="p">13.99</span></li>
+                <li><span class="n">Tofu Bowl</span><span class="dots"></span><span class="p">12.99</span><span class="d">Both proteins are tofu</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat" id="build" aria-labelledby="build-h">
+        <figure><img src="/img/build-700.webp" srcset="/img/build-700.webp 700w, /img/build-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 100vw" width="1400" height="1122" loading="lazy" alt="A build-your-own bowl with crab salad, avocado, corn, edamame and seaweed salad"></figure>
+        <div>
+          <h3 id="build-h">Build your own bowl <span class="price">14.99</span></h3>
+          <p class="note">Pick a base, 2 proteins, then everything else.</p>
+          <div class="steps">
+            <div>
+              <h4>1. Base</h4>
+              <ul><li>White rice</li><li>Brown rice</li><li>Sushi rice</li><li>Spring mix</li><li>Half &amp; half</li></ul>
+              <p class="extra">Sushi rice +1.00</p>
+            </div>
+            <div>
+              <h4>2. Proteins</h4>
+              <ul><li>Hawaiian tuna*</li><li>Creamy wasabi tuna*</li><li>Tuna*</li><li>Salmon*</li><li>Spicy tuna*</li><li>Spicy albacore*</li><li>Scallops*</li><li>Imitation crab, regular or spicy</li><li>Shrimp</li><li>Octopus</li><li>Tofu</li></ul>
+              <p class="extra">Extra protein +2.50</p>
+            </div>
+            <div>
+              <h4>3. Mix-ins</h4>
+              <ul><li>Red onion</li><li>Cucumber</li><li>Green onion</li><li>Kale</li><li>Cilantro</li><li>Jalapeño</li><li>Pineapple</li><li>Corn</li><li>Edamame</li></ul>
+            </div>
+            <div>
+              <h4>4. Sides</h4>
+              <ul><li>Masago*</li><li>Imitation crab</li><li>Seaweed salad</li><li>Ginger</li><li>Wasabi</li><li>Avocado</li><li>Pickled cucumber</li><li>Pickled carrot</li><li>Pickled red onion</li></ul>
+              <p class="extra">Avocado +1.00<br>Extra side +1.00</p>
+            </div>
+            <div>
+              <h4>5. Sauces</h4>
+              <ul><li>Ginger soy</li><li>Sesame soy</li><li>Lemon ponzu</li><li>Sweet chili</li><li>Gluten-free soy</li><li>Sriracha soy</li><li>Wasabi soy</li><li>Spicy mayo</li><li>Sesame mayo</li><li>Wasabi mayo</li><li>Eel sauce</li><li>Teriyaki sauce</li></ul>
+            </div>
+            <div>
+              <h4>6. Toppings</h4>
+              <ul><li>Crispy onion</li><li>Crispy garlic</li><li>Furikake</li><li>Shichimi</li><li>Sesame seed</li></ul>
+            </div>
+            <div class="wide">
+              <h4>7. Extra toppings</h4>
+              <p>Shrimp tempura, vegetable spring roll, beef mandu or pork mandu</p>
+              <p class="extra">+1.50 each</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat" id="sushi" aria-labelledby="sushi-h">
+        <figure><img src="/img/rolls-700.webp" srcset="/img/rolls-700.webp 700w, /img/rolls-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 100vw" width="1400" height="1400" loading="lazy" alt="Shaggy Dog roll pieces topped with crab and eel sauce"></figure>
+        <div>
+          <h3 id="sushi-h">Sushi rolls &amp; sashimi</h3>
+          <div>
+            <ul class="items">
+              <li><span class="n">California Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">7.99</span></li>
+              <li><span class="n">Spicy California Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">7.99</span></li>
+              <li><span class="n">Crunch Onion California Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">9.99</span></li>
+              <li><span class="n">Spicy Tuna Roll*</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">12.45</span></li>
+              <li><span class="n">Garlic Spicy Tuna Roll*</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">13.45</span></li>
+              <li><span class="n">Salmon Sashimi*</span><span class="dots"></span><span class="pcs">5 pcs</span><span class="p">12.99</span></li>
+            </ul>
+            <ul class="items">
+              <li><span class="n">Shrimp Tempura Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">12.95</span></li>
+              <li><span class="n">Garlic Shrimp Tempura Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">13.95</span></li>
+              <li><span class="n">Crab Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">14.95</span></li>
+              <li><span class="n">Spicy Crab Roll</span><span class="dots"></span><span class="pcs">8 pcs</span><span class="p">14.95</span></li>
+              <li><span class="n">Shaggy Dog Roll</span><span class="dots"></span><span class="pcs">9 pcs</span><span class="p">14.95</span></li>
+              <li><span class="n">Spicy Shaggy Dog Roll*</span><span class="dots"></span><span class="pcs">9 pcs</span><span class="p">14.95</span><span class="d">Two flavors in one roll: spicy tuna and shrimp tempura</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="cat" id="family" aria-labelledby="family-h">
+        <figure><img src="/img/sashimi-700.webp" srcset="/img/sashimi-700.webp 700w, /img/sashimi-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 100vw" width="1400" height="785" loading="lazy" alt="A plate of tuna and salmon sashimi with lemon and orchids"></figure>
+        <div>
+          <h3 id="family-h">Family sets</h3>
+          <ul class="items">
+            <li><span class="n">A. 2 bowls, California roll, kids krab bowl</span><span class="dots"></span><span class="p">43.96</span></li>
+            <li><span class="n">B. 3 bowls, California roll, 4 spring rolls</span><span class="dots"></span><span class="p">57.95</span></li>
+            <li><span class="n">C. 3 bowls, 5 pc salmon sashimi, Spicy Shaggy Dog roll, 6 pc pork mandu</span><span class="dots"></span><span class="p">79.90</span></li>
+            <li><span class="n">D. 4 bowls, 5 pc salmon sashimi, shrimp tempura roll, spicy tuna roll</span><span class="dots"></span><span class="p">98.35</span></li>
+            <li><span class="n">E. 6 bowls, 5 pc salmon sashimi, Shaggy Dog roll, 6 pc pork mandu</span><span class="dots"></span><span class="p">124.87</span></li>
+          </ul>
+          <p class="note" style="margin-top:10px">Kids krab bowl 5.99, only with a family set.</p>
+
+          <h3 id="sweets" style="margin-top:48px">Sweets</h3>
+          <ul class="items">
+            <li><span class="n">Japanese cheesecake</span><span class="dots"></span><span class="p">2.99</span><span class="d">Yuzu or baked matcha</span></li>
+            <li><span class="n">Macaron ice cream</span><span class="dots"></span><span class="p">3.50</span><span class="d">Green tea, mango, vanilla, coffee or strawberry</span></li>
+            <li><span class="n">Mini chocolate soufflé</span><span class="dots"></span><span class="p">3.50</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <div class="fine">
+        <p>* Consuming raw or undercooked meats, poultry, seafood, shellfish or eggs may increase your risk of foodborne illness.</p>
+        <p>Prices can change. You'll see today's prices when you order.</p>
+        <div class="menu-order">
+          <a class="btn" href="https://www.clover.com/online-ordering/gosan-poke-roll-chandler-2">Order pickup</a>
+        </div>
+        <p class="deliver">Delivery:
+          <a href="https://order.online/business/gosan-pokeroll-402968">DoorDash</a>,
+          <a href="https://www.order.store/store/gosan-poke-%26-roll/Z_vSIsw-R_afyu8oOaw26g">Uber Eats</a>,
+          <a href="https://grubhub.com/restaurant/gosan-pokeroll-2875-w-ray-rd-3-chandler/1533394?classicAffiliateId=%2Fr%2Fw%2F1533394%2F&amp;utm_source=restaurant.grubhub.com&amp;utm_medium=OOL&amp;utm_campaign=order%20online&amp;utm_content=1533394">Grubhub</a>,
+          <a href="https://postmates.com/merchant/gosan-poke-roll-chandler">Postmates</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="catering" id="catering" aria-labelledby="catering-h">
+    <div class="wrap">
+      <div class="cat">
+        <figure><img src="/img/catering-700.webp" srcset="/img/catering-700.webp 700w, /img/catering-1400.webp 1400w" sizes="(min-width: 900px) 40vw, 100vw" width="1400" height="848" loading="lazy" alt="Trays of poke toppings, spring rolls and sauces lined up for a catered event"></figure>
+        <div>
+          <h2 id="catering-h">Catering</h2>
+          <p class="intro">Feeding a group? Catering is priced per set.</p>
+          <ul class="items">
+            <li><span class="n">A. Poke bowl</span><span class="dots"></span><span class="p">$15</span></li>
+            <li><span class="n">B. Poke bowl and a sushi roll</span><span class="dots"></span><span class="p">$23</span></li>
+            <li><span class="n">C. Poke bowl, sushi roll and sashimi</span><span class="dots"></span><span class="p">$35</span></li>
+          </ul>
+          <p class="contact">To plan an order, call <a href="tel:+14802077088">(480) 207-7088</a> or email <a href="mailto:gosanchandler@gmail.com">gosanchandler@gmail.com</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-h">
+    <div class="wrap">
+      <h2 id="visit-h">Visit</h2>
+      <div class="visit-grid">
+        <div>
+          <h3>Address</h3>
+          <p><strong>2875 W Ray Rd #3<br>Chandler, AZ 85224</strong></p>
+          <p><a href="https://maps.google.com/?cid=5474686501578205390">Get directions</a></p>
+        </div>
+        <div>
+          <h3>Hours</h3>
+          <p><strong>Every day, 10am to 9pm</strong></p>
+          <p data-now-line hidden></p>
+        </div>
+        <div>
+          <h3>Ordering</h3>
+          <p>Order at the counter to eat in or take out. Order online for <a href="https://www.clover.com/online-ordering/gosan-poke-roll-chandler-2">pickup</a> or <a href="https://order.online/business/gosan-pokeroll-402968">delivery</a>.</p>
+        </div>
+        <div>
+          <h3>Contact</h3>
+          <p><a href="tel:+14802077088">(480) 207-7088</a><br><a href="mailto:gosanchandler@gmail.com">gosanchandler@gmail.com</a></p>
+        </div>
+      </div>
+      <p class="social">
+        <a href="https://www.instagram.com/gosan_poke_and_roll">Instagram @gosan_poke_and_roll</a>
+        <a href="https://www.facebook.com/gosanAZ">Facebook</a>
+        <a href="https://www.yelp.com/biz/gosan-poke-and-roll-chandler-5">Read our reviews on Yelp</a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="/img/logo.png" alt="Gosan Poke &amp; Roll" width="640" height="220" loading="lazy">
+    <p>Looking for work? Bring an application to the counter or email it to <a href="mailto:gosanchandler@gmail.com">gosanchandler@gmail.com</a>. <a href="/application.pdf" download>Download the application (PDF)</a></p>
+    <p>© <span data-year>2026</span> Gosan Poke &amp; Roll</p>
+  </div>
+</footer>
+
+<script>
+  // Open or closed right now, in Chandler time (Arizona has no daylight saving).
+  (function () {
+    var OPEN = 10 * 60, CLOSE = 21 * 60;
+    var parts = new Intl.DateTimeFormat("en-US", { timeZone: "America/Phoenix", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date());
+    var get = function (t) { return Number((parts.find(function (p) { return p.type === t; }) || {}).value); };
+    var now = get("hour") * 60 + get("minute");
+    var left = CLOSE - now, text;
+    if (now >= OPEN && now < CLOSE) text = left <= 60 ? "Open now, closes in " + left + " min" : "Open now";
+    else text = now < OPEN ? "Closed now, opens at 10am" : "Closed now, opens tomorrow at 10am";
+    document.querySelectorAll("[data-now]").forEach(function (el) { el.textContent = " · " + text; });
+    document.querySelectorAll("[data-now-line]").forEach(function (el) { el.textContent = text; el.hidden = false; });
+    document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+  })();
+</script>
+</body>
+</html>
