@@ -5,7 +5,7 @@ New site for Gosan Poke & Roll, a family-owned poke and sushi restaurant at 2875
 ## Stack and deploy
 
 - Plain static site: one `index.html` with inline CSS and a few lines of JS. No framework, no build step.
-- Hosted on Vercel (Framework Preset "Other", build and output settings blank). Every push to `main` deploys.
+- Hosted on Vercel, project `gosanaz` (Framework Preset "Other", build and output settings blank), at https://gosanaz.vercel.app until their domain moves over. Every push to `main` deploys to production. Repo: kaedenwellman/GosanAZ.
 - Only external dependency: Google Fonts, **Bricolage Grotesque** (variable: opsz, wdth 75–100, wght 400–800). Fallback Helvetica Neue / Arial.
 
 ## Files
