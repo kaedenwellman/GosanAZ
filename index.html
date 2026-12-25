@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gosan Poke &amp; Roll · Poke, sushi and sashimi in Chandler, AZ</title>
+<title>Gosan Poke &amp; Roll, poke and sushi in Chandler, AZ</title>
 <meta name="description" content="Family-owned poke and sushi on W Ray Rd in Chandler. Open every day, 10am to 9pm. Order ahead for pickup or delivery.">
 <!-- DRAFT: keeps the preview out of Google while the family reviews it. Remove at launch (see CLAUDE.md). -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#FBF2E7">
+<meta name="theme-color" content="#18120E">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
@@ -22,7 +22,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&amp;display=swap">
 
 <script type="application/ld+json">
 {
@@ -57,11 +57,10 @@
 
 <style>
   :root {
-    /* One hue family: the logo's orange, a cream tinted toward it, and warm near-blacks. */
-    --orange: #F47844;      /* logo orange: logo, accents on black. Too light for text on cream. */
-    --orange-ink: #C24419;  /* buttons (white text 5.1:1), links and prices on cream (4.6:1) */
+    /* One hue family: the logo's orange on white, with warm near-blacks. */
+    --orange: #F47844;      /* logo orange: logo, accents on black. Too light for text on white. */
+    --orange-ink: #C24419;  /* buttons (white text 5.1:1), links and prices on white (5.1:1) */
     --orange-dark: #A9380F; /* button hover */
-    --cream: #FBF2E7;
     --white: #FFFFFF;
     --ink: #241A14;
     --muted: #6B5A4E;
@@ -79,7 +78,7 @@
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
   body {
     margin: 0;
-    background: var(--cream);
+    background: var(--white);
     color: var(--ink);
     font-family: var(--font);
     font-size: 17px;
@@ -113,35 +112,47 @@
   .tlink:hover { color: var(--orange-dark); }
 
   /* Header */
-  .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; }
+  .top { position: absolute; top: 0; left: 0; right: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px; color: var(--white); }
+  .top :focus-visible, .hero :focus-visible { outline-color: var(--white); }
   .brand img { width: clamp(116px, 30vw, 168px); }
   .top nav { display: flex; gap: clamp(16px, 4vw, 36px); }
   .top nav a { font-weight: 650; font-size: 17px; text-decoration: none; white-space: nowrap; padding: 6px 0; }
-  .top nav a:hover { color: var(--orange-ink); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .top nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
-  /* Hero: photo first on phones, text left of the photo on desktop */
-  .hero { display: grid; gap: 28px; padding-bottom: clamp(56px, 9vw, 104px); }
-  .hero-photo { order: -1; }
-  .hero-photo img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow); }
+  /* Hero: the photo fills most of the first screen; the text sits on its lower part.
+     Dark, eased scrims behind the header and the text keep white type readable on any photo. */
+  .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: max(88svh, 560px); background: var(--black); color: var(--white); }
+  .hero-photo { position: absolute; inset: 0; z-index: -1; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; }
+  .hero-photo::before, .hero-photo::after { content: ""; position: absolute; left: 0; right: 0; pointer-events: none; }
+  .hero-photo::before { top: 0; height: 180px; background: linear-gradient(to bottom, rgba(24,18,14,.62) 0%, rgba(24,18,14,.5) 22%, rgba(24,18,14,.32) 45%, rgba(24,18,14,.15) 68%, rgba(24,18,14,.04) 86%, rgba(24,18,14,0) 100%); }
+  .hero-photo::after { bottom: 0; height: 78%; background: linear-gradient(to top, rgba(24,18,14,.92) 0%, rgba(24,18,14,.86) 14%, rgba(24,18,14,.74) 28%, rgba(24,18,14,.56) 42%, rgba(24,18,14,.36) 56%, rgba(24,18,14,.18) 71%, rgba(24,18,14,.06) 86%, rgba(24,18,14,0) 100%); }
+  .hero-text { width: 100%; padding-top: 120px; padding-bottom: clamp(32px, 6svh, 64px); }
   h1 {
-    font-size: clamp(44px, 11vw, 96px); line-height: 0.95; font-weight: 800;
-    font-stretch: 78%; letter-spacing: -0.01em; text-wrap: balance;
+    font-size: clamp(40px, 10vw, 84px); line-height: 1; font-weight: 800; text-wrap: balance;
   }
-  .lede { margin-top: 18px; font-size: clamp(18px, 2.2vw, 21px); color: var(--muted); max-width: 30ch; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
+  .lede { margin-top: 16px; font-size: clamp(18px, 2.2vw, 21px); color: rgba(255,255,255,.9); max-width: 32ch; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 26px; }
+  .hero .tlink, .hero .tlink:hover { color: var(--white); }
   .hours { margin-top: 22px; font-weight: 600; }
-  .now { color: var(--orange-ink); }
+  .now { display: block; }
   .deliver { margin-top: 6px; color: var(--muted); }
   .deliver a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+  .hero .deliver { margin-top: 10px; color: rgba(255,255,255,.9); }
+  .hero .deliver a { color: var(--white); }
   @media (min-width: 900px) {
-    .hero { grid-template-columns: 5fr 6fr; align-items: center; gap: 56px; padding-top: 24px; }
-    .hero-photo { order: 0; }
-    .hero-photo img { aspect-ratio: auto; height: min(74svh, 640px); }
+    .hero { min-height: max(90svh, 640px); }
+    .hero-photo img { object-position: 50% 50%; }
+    /* On wide screens the text sits bottom left, so darken from the left too. */
+    .hero-photo::after { top: 0; height: auto; background:
+      linear-gradient(to top, rgba(24,18,14,.88) 0%, rgba(24,18,14,.78) 18%, rgba(24,18,14,.6) 36%, rgba(24,18,14,.38) 55%, rgba(24,18,14,.16) 76%, rgba(24,18,14,0) 100%) bottom / 100% 70% no-repeat,
+      linear-gradient(to right, rgba(24,18,14,.55) 0%, rgba(24,18,14,.36) 30%, rgba(24,18,14,.12) 55%, rgba(24,18,14,0) 75%); }
+    .hero h1 { max-width: 13ch; }
   }
 
   /* Menu */
   .menu { background: var(--white); padding: clamp(56px, 9vw, 104px) 0; }
-  h2 { font-size: clamp(48px, 10vw, 88px); line-height: 0.95; font-weight: 800; font-stretch: 78%; letter-spacing: -0.01em; }
+  h2 { font-size: clamp(42px, 8.5vw, 76px); line-height: 1; font-weight: 800; }
   .intro { margin-top: 14px; color: var(--muted); max-width: 52ch; }
   .jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 22px; padding-bottom: 22px; border-bottom: 2px solid var(--line); }
   .jump a { font-weight: 650; text-decoration: none; color: var(--orange-ink); white-space: nowrap; }
@@ -149,7 +160,7 @@
 
   .cat { display: grid; gap: 24px; padding-top: clamp(40px, 6vw, 64px); }
   .cat figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px; box-shadow: var(--shadow); }
-  h3 { font-size: clamp(30px, 5vw, 44px); line-height: 1; font-weight: 800; font-stretch: 82%; }
+  h3 { font-size: clamp(28px, 4.4vw, 40px); line-height: 1.05; font-weight: 800; }
   h3 .price { color: var(--orange-ink); font-variant-numeric: tabular-nums; margin-left: 10px; }
   h4 { font-size: 21px; font-weight: 750; margin-top: 22px; }
   .note { color: var(--muted); margin-top: 2px; }
@@ -185,8 +196,8 @@
   .menu-order { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 28px; }
 
   /* Catering */
-  .catering { padding: clamp(56px, 9vw, 104px) 0; }
-  .catering .cat { padding-top: 0; }
+  .catering { padding: 0 0 clamp(56px, 9vw, 104px); }
+  .catering .cat { border-top: 2px solid var(--line); padding-top: clamp(56px, 9vw, 104px); }
   .catering .contact { margin-top: 20px; }
   .catering .contact a { color: var(--orange-ink); font-weight: 650; overflow-wrap: anywhere; }
 
@@ -197,7 +208,7 @@
   .visit-grid { display: grid; gap: 28px; margin-top: 32px; }
   @media (min-width: 700px) { .visit-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1000px) { .visit-grid { grid-template-columns: repeat(4, 1fr); } }
-  .visit h3 { font-size: 22px; font-stretch: 90%; color: var(--orange); }
+  .visit h3 { font-size: 21px; color: var(--orange); }
   .visit p { margin-top: 8px; color: var(--on-black-muted); }
   .visit p strong { color: var(--on-black); font-weight: 650; }
   .visit a { color: var(--on-black); font-weight: 650; text-underline-offset: 4px; overflow-wrap: anywhere; }
@@ -216,7 +227,7 @@
 <a class="skip" href="#menu">Skip to the menu</a>
 
 <header class="top wrap">
-  <a class="brand" href="/"><img src="/img/logo.png" alt="Gosan Poke &amp; Roll" width="640" height="220"></a>
+  <a class="brand" href="/"><img src="/img/logo-white.png" alt="Gosan Poke &amp; Roll" width="640" height="220"></a>
   <nav aria-label="Sections">
     <a href="#menu">Menu</a>
     <a href="#catering">Catering</a>
@@ -225,8 +236,8 @@
 </header>
 
 <main>
-  <section class="hero wrap">
-    <div class="hero-text">
+  <section class="hero">
+    <div class="hero-text wrap">
       <h1>Poke, sushi and sashimi in Chandler.</h1>
       <p class="lede">Family-owned on W Ray Rd. Eat in, take it to go, or order ahead.</p>
       <div class="actions">
@@ -242,7 +253,7 @@
       </p>
     </div>
     <figure class="hero-photo">
-      <img src="/img/hero-1000.webp" srcset="/img/hero-1000.webp 1000w, /img/hero-1800.webp 1800w" sizes="(min-width: 900px) 55vw, 100vw"
+      <img src="/img/hero-1000.webp" srcset="/img/hero-1000.webp 1000w, /img/hero-1800.webp 1800w, /img/hero-2600.webp 2600w" sizes="100vw"
         width="1800" height="1440" fetchpriority="high"
         alt="Poke bowls, sushi rolls, sashimi and drinks spread across a wooden table">
     </figure>
@@ -470,7 +481,7 @@
     var left = CLOSE - now, text;
     if (now >= OPEN && now < CLOSE) text = left <= 60 ? "Open now, closes in " + left + " min" : "Open now";
     else text = now < OPEN ? "Closed now, opens at 10am" : "Closed now, opens tomorrow at 10am";
-    document.querySelectorAll("[data-now]").forEach(function (el) { el.textContent = " · " + text; });
+    document.querySelectorAll("[data-now]").forEach(function (el) { el.textContent = text; });
     document.querySelectorAll("[data-now-line]").forEach(function (el) { el.textContent = text; el.hidden = false; });
     document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
   })();

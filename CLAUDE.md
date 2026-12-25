@@ -6,13 +6,13 @@ New site for Gosan Poke & Roll, a family-owned poke and sushi restaurant at 2875
 
 - Plain static site: one `index.html` with inline CSS and a few lines of JS. No framework, no build step.
 - Hosted on Vercel, project `gosanaz` (Framework Preset "Other", build and output settings blank), at https://gosanaz.vercel.app until their domain moves over. Every push to `main` deploys to production. Repo: kaedenwellman/GosanAZ.
-- Only external dependency: Google Fonts, **Bricolage Grotesque** (variable: opsz, wdth 75–100, wght 400–800). Fallback Helvetica Neue / Arial.
+- Only external dependency: Google Fonts, **Bricolage Grotesque** (variable: opsz, wght 400–800), always at normal width. Fallback Helvetica Neue / Arial.
 
 ## Files
 
 ```
 /index.html            the whole site
-/img/                  photos (WebP, 700/1000 and 1400/1800 widths for srcset) and the logo (logo.png, logo-white.png)
+/img/                  photos (WebP, 700/1000 and 1400/1800 widths for srcset; the hero also has 2600) and the logo (logo.png, logo-white.png)
 /og.jpg                1200x630 link preview; regenerate if the headline, hours or hero photo change
 /favicon.png, /apple-touch-icon.png   the fish "O" from the logo
 /application.pdf       their job application (from the old site)
@@ -32,8 +32,9 @@ Everything comes from their old site and in-store menu boards (Dec 2026): hours,
 
 ## Design
 
-- Colors (one hue family from the logo): logo orange `#F47844` (logo, headings on the black band; too light for text on cream), deep orange `#C24419` (buttons with white text, links, prices), cream `#FBF2E7` background, white menu section, ink `#241A14`, muted `#6B5A4E`, one black band `#18120E` for Visit.
-- Follow BRANDIT's style rules: one big photo and one button in the hero, three nav links (Menu, Catering, Visit), short plain copy that doesn't sound AI-written, no label above the headline, no italics, button text never wraps, focus rings kept, `svh` for tall things, shadows tinted warm, no thin weights on small text, no sideways scroll.
+- Colors (one hue family from the logo): logo orange `#F47844` (logo, headings on the black band; too light for text on white), deep orange `#C24419` (buttons with white text, links, prices), white background, ink `#241A14`, muted `#6B5A4E`, near-black `#18120E` for the Visit band and the photo scrims.
+- Hero: the photo fills most of the first screen (`88svh`, `90svh` on desktop) with the white logo, nav and text on top of it. Dark eased-gradient scrims at the top and bottom (and from the left on desktop) keep the white text readable; keep them if the photo changes.
+- Follow BRANDIT's style rules: one big photo and one button in the hero, three nav links (Menu, Catering, Visit), short plain copy that doesn't sound AI-written, no label above the headline, no italics, no cream background, no condensed or squeezed letters, no dots between words, no arrows on buttons, nothing fading in, button text never wraps, focus rings kept, `svh` for tall things, shadows tinted warm, no thin weights on small text, no sideways scroll.
 - Menu lines: name, dotted leader, price, in a grid so a long name wraps and the price stays right.
 
 ## Before launch (when the family approves)
