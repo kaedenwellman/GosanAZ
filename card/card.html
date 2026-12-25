@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap">
+<style>
+  /* One business card side at 3.5 x 2 in, drawn at 300 px per inch (1050 x 600). */
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #777; font-family: "Bricolage Grotesque", Arial, sans-serif; }
+  .side { width: 1050px; height: 600px; position: relative; overflow: hidden; }
+
+  /* Front: the logo, white on the logo's own orange. The fish shows through in orange. */
+  .front { background: #F47844; display: grid; place-items: center; }
+  .front img { width: 790px; display: block; }
+
+  /* Back: two colours only, orange on white, like a two-colour print run. */
+  .back { background: #fff; color: #C24419; padding: 66px 70px 62px; display: grid; grid-template-columns: 1fr auto; column-gap: 56px; }
+  .back .left { display: flex; flex-direction: column; }
+  .back .fish { width: 108px; display: block; }
+  .back h1 { margin-top: 26px; font-size: 50px; line-height: 1; font-weight: 800; letter-spacing: 0; }
+  .back .what { margin-top: 10px; font-size: 25px; font-weight: 600; }
+  .back ul { list-style: none; padding: 0; margin-top: auto; font-size: 24px; line-height: 1.4; font-weight: 600; }
+  .back .right { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .back .qr { width: 214px; height: 214px; display: block; }
+  .back .site { margin-top: 16px; font-size: 27px; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="side front" id="front"><img src="logo-white.png" alt=""></div>
+
+  <div class="side back" id="back">
+    <div class="left">
+      <img class="fish" src="fish-orange.png" alt="">
+      <h1>Gosan Poke &amp; Roll</h1>
+      <p class="what">Poke, sushi and sashimi</p>
+      <ul>
+        <li>(480) 207-7088</li>
+        <li>2875 W Ray Rd #3, Chandler, AZ 85224</li>
+        <li>Open every day, 10am to 9pm</li>
+      </ul>
+    </div>
+    <div class="right">
+      <img class="qr" src="qr.svg" alt="">
+      <p class="site">gosanaz.com</p>
+    </div>
+  </div>
+</body>
+</html>

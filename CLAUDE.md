@@ -16,6 +16,10 @@ New site for Gosan Poke & Roll, a family-owned poke and sushi restaurant at 2875
 /og.jpg                1200x630 link preview; regenerate if the headline, hours or hero photo change
 /favicon.png, /apple-touch-icon.png   the fish "O" from the logo
 /application.pdf       their job application (from the old site)
+/card/                 business card artwork: gosan-card-front.png and gosan-card-back.png (2100x1200, 3.5 x 2 in)
+                       for BRANDIT's "Add a card you designed for them". card.html is the source: render each side
+                       at 1050x600 with deviceScaleFactor 2. The QR opens https://www.gosanaz.com, so it keeps working
+                       after the domain moves here.
 ```
 
 ## Content source
